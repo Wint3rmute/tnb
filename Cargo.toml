@@ -5,7 +5,6 @@ authors = ["wint3rmute <mateusz.baczek1998@gmail.com>"]
 edition = "2024"
 description = "command | tnb - pipe your commands to your Telegram Notifications Bot"
 license = "WTFPL"
-homepage = "https://github.com/Wint3rmute/tnb"
 repository = "https://github.com/Wint3rmute/tnb"
 readme = "README.md"
 
@@ -14,12 +13,12 @@ readme = "README.md"
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
 ureq = { version = "3", features = ["json"] }
-dirs = "6.0.0"
+dirs = "7.0.0"
 serde_json = "1"
 
 [profile.release]
 opt-level = 'z'
-lto = true
+lto = "fat"
 codegen-units = 1
 panic = 'abort'
 strip = true

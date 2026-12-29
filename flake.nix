@@ -24,9 +24,12 @@
             src = ./.;
             cargoLock.lockFile = ./Cargo.lock;
 
+            nativeBuildInputs = [ pkgs.pkg-config ];
+            buildInputs = [ pkgs.aws-lc ];
+
             meta = {
               description = manifest.package.description;
-              homepage = manifest.package.homepage;
+              homepage = manifest.package.homepage or manifest.package.repository;
               license = pkgs.lib.licenses.wtfpl;
               mainProgram = manifest.package.name;
             };
